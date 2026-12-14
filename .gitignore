@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+jobs/
+*.mp3
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.m4v
+*.srt
+*.wav
+*.tmp

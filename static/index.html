@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shadowing Practice</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Shadowing Practice</h1>
+    <p class="hint">Practice mode + video tools in one service.</p>
+
+    <div class="tabs">
+      <button id="shadowingTabBtn" class="tab-btn active" type="button">Shadowing</button>
+      <button id="videoTabBtn" class="tab-btn" type="button">Video Tools</button>
+    </div>
+
+    <section id="shadowingPanel">
+      <section class="card">
+        <label class="custom-input-label" for="customSentencesInput">Custom sentences (one per line)</label>
+        <textarea id="customSentencesInput" class="custom-sentences-input" placeholder="Paste your own sentences here..."></textarea>
+        <div class="controls custom-controls">
+          <button id="applySentencesBtn" type="button">Use custom sentences</button>
+          <button id="resetSentencesBtn" type="button">Reset to default</button>
+        </div>
+
+        <div class="row">
+          <span>Sentence</span>
+          <strong id="position">0 / 0</strong>
+        </div>
+        <p id="sentence" class="sentence">Loading...</p>
+
+        <div class="controls">
+          <button id="speakBtn">Play sentence</button>
+          <button id="recordBtn">Start recording</button>
+          <button id="nextBtn">Next</button>
+        </div>
+
+        <label class="threshold">
+          Auto-next threshold: <span id="thresholdValue">0.78</span>
+          <input id="thresholdInput" type="range" min="0.5" max="0.95" step="0.01" value="0.78" />
+        </label>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <span>Recognized</span>
+          <span id="status">Idle</span>
+        </div>
+        <p id="recognized" class="recognized">-</p>
+        <p id="score" class="score">Score: -</p>
+      </section>
+    </section>
+
+    <section id="videoPanel" class="hidden">
+      <section class="card">
+        <h2>Video Processing</h2>
+        <p class="hint">Upload a video and get subtitles, translated audio, and a ready-to-use MP4 with both subtitle tracks.</p>
+        <div class="video-controls">
+          <label class="drop-zone" for="videoInput" id="videoDropZone">
+            <span class="drop-title">Drop video here</span>
+            <span class="drop-hint">or click to choose a file</span>
+            <span id="videoFileName" class="file-name"></span>
+            <input id="videoInput" type="file" accept="video/*" />
+          </label>
+          <label>Speech
+            <select id="sourceLanguage">
+              <option value="en" selected>English</option>
+              <option value="ru">Russian</option>
+            </select>
+          </label>
+          <label>Translation
+            <select id="targetLanguage">
+              <option value="ru" selected>Russian</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <button id="videoProcessBtn" type="button">Process Video</button>
+        </div>
+        <div class="output-options">
+          <label><input id="sourceSrtOutput" type="checkbox" checked /> Source SRT</label>
+          <label><input id="translatedSrtOutput" type="checkbox" checked /> Translated SRT</label>
+          <label><input id="audioOutput" type="checkbox" checked /> Translated audio</label>
+          <label><input id="videoOutput" type="checkbox" checked /> MP4 with subtitles</label>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div id="videoProgress" class="progress-bar"></div></div>
+        <p id="videoStatus" class="score">Idle</p>
+        <div id="videoLinks" class="links"></div>
+      </section>
+
+      <section class="card">
+        <h2>Translate Existing SRT</h2>
+        <p class="hint">Upload an existing English SRT to translate only the subtitles, without reprocessing the video.</p>
+        <div class="video-controls">
+          <label class="drop-zone" for="srtInput" id="srtDropZone">
+            <span class="drop-title">Drop SRT here</span>
+            <span class="drop-hint">or click to choose a file</span>
+            <span id="srtFileName" class="file-name"></span>
+            <input id="srtInput" type="file" accept=".srt,text/srt" />
+          </label>
+          <button id="srtTranslateBtn" type="button">Translate SRT</button>
+        </div>
+        <p id="srtStatus" class="score">Idle</p>
+        <div id="srtLinks" class="links"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
